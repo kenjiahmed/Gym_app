@@ -64,51 +64,11 @@ export default function StartWorkoutPage() {
         notes,
       });
       
-      // Log performance data for adaptive training
-      // Group completed sets by exercise
-      const exerciseData = new Map<string, { sets: CompletedSet[], rpe: number | null }>();
-      
-      completedSets.forEach(set => {
-        if (!exerciseData.has(set.exerciseId)) {
-          const rpeData = exerciseRPEs.find(r => r.exerciseId === set.exerciseId);
-          exerciseData.set(set.exerciseId, { sets: [], rpe: rpeData?.rpe || null });
-        }
-        exerciseData.get(set.exerciseId)!.sets.push(set);
-      });
-
-      // Send performance logs to adaptive training API
-      const promises = Array.from(exerciseData.entries()).map(async ([exerciseId, data]) => {
-        const totalReps = data.sets.reduce((sum, set) => sum + set.reps, 0);
-        const avgWeight = data.sets.reduce((sum, set) => sum + (set.weight || 0), 0) / data.sets.length;
-        const setsCompleted = data.sets.length;
-        
-        try {
-          await fetch('/api/adaptive-training/log', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              exerciseId,
-              workoutSessionId: sessionId,
-              weightUsed: avgWeight,
-              repsCompleted: Math.round(totalReps / setsCompleted),
-              setsCompleted,
-              rpe: data.rpe,
-              notes: '',
-            }),
-          });
-        } catch (error) {
-          console.error('Failed to log performance:', error);
-        }
-      });
-
-      await Promise.all(promises);
-      
       return response.data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['stats'] });
       queryClient.invalidateQueries({ queryKey: ['active-session'] });
-      queryClient.invalidateQueries({ queryKey: ['adaptive-insights'] });
       router.push('/dashboard');
     },
   });

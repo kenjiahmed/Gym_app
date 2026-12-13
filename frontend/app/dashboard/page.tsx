@@ -31,7 +31,6 @@ import { WorkoutCard } from '@/components/fitness/WorkoutCard';
 import { CategoryCard } from '@/components/fitness/CategoryCard';
 import { EmptyState } from '@/components/fitness/EmptyState';
 import { LoadingSkeleton } from '@/components/fitness/LoadingSkeleton';
-import AdaptiveTrainingPanel from '@/components/fitness/AdaptiveTrainingPanel';
 import { useAuthStore } from '@/lib/store';
 import { PublicHeader } from '@/components/PublicHeader';
 import { PublicFooter } from '@/components/PublicFooter';
@@ -917,11 +916,6 @@ export default function DashboardPage() {
           )}
         </div>
       )}
-
-      {/* AI Coach Insights Section */}
-      <div>
-        <AdaptiveTrainingPanel />
-      </div>
 
       {/* Quick Stats Section */}
       <div>
