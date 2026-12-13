@@ -293,8 +293,6 @@ export class AdaptiveTrainingService {
    * Calculate consistency score (0-100)
    */
   private calculateConsistencyScore(userId: string, logs: any[]): number {
-    const last30Days = 30;
-    const totalDays = last30Days;
     const workoutDays = new Set(logs.map(l => 
       new Date(l.completedAt).toDateString()
     )).size;
