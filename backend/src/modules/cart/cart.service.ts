@@ -71,7 +71,7 @@ export class CartService {
         throw new BadRequestException('Insufficient stock for requested quantity');
       }
 
-      const updatedItem = await this.prisma.cartItem.update({
+      await this.prisma.cartItem.update({
         where: { id: existingItem.id },
         data: { quantity: newQuantity },
         include: {

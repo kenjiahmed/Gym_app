@@ -1,4 +1,4 @@
-import { IsString, IsInt, IsBoolean, IsArray, IsOptional, IsEnum, IsObject } from 'class-validator';
+import { IsString, IsInt, IsBoolean, IsArray, IsOptional } from 'class-validator';
 
 export class CreateProgramDto {
   @IsString()
